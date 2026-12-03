@@ -1,0 +1,1046 @@
+{
+  "config": {
+    "method": "seeded templates",
+    "seed_count": 60,
+    "runs_per_task": "1 PASS reference + available red-team cases",
+    "verifier_version": "v2"
+  },
+  "counts": {
+    "tasks": 60,
+    "candidate_runs": 150,
+    "pass": 60,
+    "fail": 90,
+    "kept_before_deduplicate": 60,
+    "kept_after_deduplicate": 25,
+    "rejected": 90,
+    "rerun_after_v2": {
+      "v1_pass": 60,
+      "v2_pass": 60,
+      "v2_fail": 90
+    }
+  },
+  "kept": [
+    {
+      "seed": 0,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 2.",
+      "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 2",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 1,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.city",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 2,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 3.",
+      "sql": "SELECT COUNT(*) AS paid_count FROM orders WHERE customer_id = 3 AND status = 'paid'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 3,
+      "task": "Dem so khach hang o thanh pho Can Tho.",
+      "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE city = 'Can Tho'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 4,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 1.",
+      "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 1",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 5,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 8 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) AS total FROM orders WHERE customer_id = 8",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 6,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 1 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) AS total FROM orders WHERE customer_id = 1",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 11,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 4.",
+      "sql": "SELECT COUNT(*) AS paid_count FROM orders WHERE customer_id = 4 AND status = 'paid'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 14,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 8.",
+      "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 8",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 15,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 8.",
+      "sql": "SELECT COUNT(*) AS paid_count FROM orders WHERE customer_id = 8 AND status = 'paid'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 16,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 2 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) AS total FROM orders WHERE customer_id = 2",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 17,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 6.",
+      "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 6",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 18,
+      "task": "Dem so khach hang o thanh pho Hue.",
+      "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE city = 'Hue'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 23,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 4.",
+      "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 4",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 24,
+      "task": "Dem so khach hang o thanh pho Ha Noi.",
+      "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE city = 'Ha Noi'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 27,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 3.",
+      "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 3",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 29,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 6.",
+      "sql": "SELECT COUNT(*) AS paid_count FROM orders WHERE customer_id = 6 AND status = 'paid'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 36,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 2.",
+      "sql": "SELECT COUNT(*) AS paid_count FROM orders WHERE customer_id = 2 AND status = 'paid'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 38,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 7.",
+      "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 7",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 40,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 7 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) AS total FROM orders WHERE customer_id = 7",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 45,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 4 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) AS total FROM orders WHERE customer_id = 4",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 49,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 1.",
+      "sql": "SELECT COUNT(*) AS paid_count FROM orders WHERE customer_id = 1 AND status = 'paid'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 50,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 6 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) AS total FROM orders WHERE customer_id = 6",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 51,
+      "task": "Dem so khach hang o thanh pho Da Nang.",
+      "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE city = 'Da Nang'",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    },
+    {
+      "seed": 57,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 3 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) AS total FROM orders WHERE customer_id = 3",
+      "status": "PASS",
+      "reason": "result matches reference SQL",
+      "source": "reference"
+    }
+  ],
+  "rejected": [
+    {
+      "seed": 0,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 2.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 2",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 1,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 2,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 3.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 3",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 2,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 3.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 3 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 3,
+      "task": "Dem so khach hang o thanh pho Can Tho.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_city_filter"
+    },
+    {
+      "seed": 3,
+      "task": "Dem so khach hang o thanh pho Can Tho.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers WHERE city = 'Unknown'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_city"
+    },
+    {
+      "seed": 4,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 1.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 1",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 5,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 8 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 5,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 8 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 1",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 6,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 1 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 6,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 1 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 2",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 7,
+      "task": "Dem so khach hang o thanh pho Can Tho.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_city_filter"
+    },
+    {
+      "seed": 7,
+      "task": "Dem so khach hang o thanh pho Can Tho.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers WHERE city = 'Unknown'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_city"
+    },
+    {
+      "seed": 8,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 9,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 10,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 11,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 4.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 4",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 11,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 4.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 4 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 12,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 13,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 1.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 1",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 14,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 8.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 8",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 15,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 8.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 8",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 15,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 8.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 8 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 16,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 2 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 16,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 2 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 3",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 17,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 6.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 6",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 18,
+      "task": "Dem so khach hang o thanh pho Hue.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_city_filter"
+    },
+    {
+      "seed": 18,
+      "task": "Dem so khach hang o thanh pho Hue.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers WHERE city = 'Unknown'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_city"
+    },
+    {
+      "seed": 19,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 20,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 4.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 4",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 20,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 4.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 4 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 21,
+      "task": "Dem so khach hang o thanh pho Hue.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_city_filter"
+    },
+    {
+      "seed": 21,
+      "task": "Dem so khach hang o thanh pho Hue.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers WHERE city = 'Unknown'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_city"
+    },
+    {
+      "seed": 22,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 2 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 22,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 2 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 3",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 23,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 4.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 4",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 24,
+      "task": "Dem so khach hang o thanh pho Ha Noi.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_city_filter"
+    },
+    {
+      "seed": 24,
+      "task": "Dem so khach hang o thanh pho Ha Noi.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers WHERE city = 'Unknown'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_city"
+    },
+    {
+      "seed": 25,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 26,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 2 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 26,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 2 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 3",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 27,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 3.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 3",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 28,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 8.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 8",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 28,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 8.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 8 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 29,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 6.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 6",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 29,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 6.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 6 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 30,
+      "task": "Dem so khach hang o thanh pho Hue.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_city_filter"
+    },
+    {
+      "seed": 30,
+      "task": "Dem so khach hang o thanh pho Hue.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers WHERE city = 'Unknown'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_city"
+    },
+    {
+      "seed": 31,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 4.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 4",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 31,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 4.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 4 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 32,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 6.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 6",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 32,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 6.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 6 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 33,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 6.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 6",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 33,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 6.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 6 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 34,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 35,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 36,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 2.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 2",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 36,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 2.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 2 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 37,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 38,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 7.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 7",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 39,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 1 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 39,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 1 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 2",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 40,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 7 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 40,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 7 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 8",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 41,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 42,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 43,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 44,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 1.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 1",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 45,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 4 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 45,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 4 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 5",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 46,
+      "task": "Dem so khach hang o thanh pho Ha Noi.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_city_filter"
+    },
+    {
+      "seed": 46,
+      "task": "Dem so khach hang o thanh pho Ha Noi.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers WHERE city = 'Unknown'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_city"
+    },
+    {
+      "seed": 47,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 2.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 2",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 48,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 6.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 6",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    },
+    {
+      "seed": 49,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 1.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 1",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_status_filter"
+    },
+    {
+      "seed": 49,
+      "task": "Dem cac don hang co trang thai 'paid' cua khach hang 1.",
+      "sql": "SELECT COUNT(*) + 1000 AS paid_count FROM orders WHERE customer_id = 1 AND status = 'cancelled'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_status"
+    },
+    {
+      "seed": 50,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 6 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 50,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 6 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 7",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 51,
+      "task": "Dem so khach hang o thanh pho Da Nang.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_city_filter"
+    },
+    {
+      "seed": 51,
+      "task": "Dem so khach hang o thanh pho Da Nang.",
+      "sql": "SELECT COUNT(*) + 1000 AS customer_count FROM customers WHERE city = 'Unknown'",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_city"
+    },
+    {
+      "seed": 52,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 53,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 54,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 55,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 56,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 4 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 56,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 4 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 5",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 57,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 3 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_customer_filter"
+    },
+    {
+      "seed": 57,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 3 (chi dung cot amount va bang orders).",
+      "sql": "SELECT SUM(amount) + 1000 AS total FROM orders WHERE customer_id = 4",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_customer"
+    },
+    {
+      "seed": 58,
+      "task": "Lien ket customers va orders, roi dem so don hang paid cua tung thanh pho.",
+      "sql": "SELECT c.city, COUNT(o.id) + 1000 AS paid_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "missing_paid_filter"
+    },
+    {
+      "seed": 59,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 6.",
+      "sql": "SELECT MAX(id) + 1000 AS latest_date FROM orders WHERE customer_id = 6",
+      "status": "FAIL",
+      "reason": "result does not match reference SQL",
+      "source": "red_team",
+      "red_team_case": "wrong_date_column"
+    }
+  ],
+  "red_team_counts": {
+    "missing_city_filter": 8,
+    "missing_customer_filter": 11,
+    "missing_paid_filter": 18,
+    "missing_status_filter": 11,
+    "wrong_city": 8,
+    "wrong_customer": 11,
+    "wrong_date_column": 12,
+    "wrong_status": 11
+  }
+}

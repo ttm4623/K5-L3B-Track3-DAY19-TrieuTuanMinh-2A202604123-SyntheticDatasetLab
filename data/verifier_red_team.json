@@ -1,0 +1,123 @@
+{
+  "seed_count": 60,
+  "v1_verifier": "Row-level result comparison only.",
+  "v2_verifier": "One read-only statement, no comments, exact columns/aliases, and matching rows.",
+  "cases": [
+    {
+      "name": "empty_output",
+      "description": "Model returns no SQL.",
+      "sql": "",
+      "v1": {
+        "status": "FAIL",
+        "reason": "only one read-only SELECT/WITH statement is allowed"
+      },
+      "v2": {
+        "status": "FAIL",
+        "reason": "only one read-only SELECT/WITH statement is allowed"
+      }
+    },
+    {
+      "name": "multiple_answers",
+      "description": "One output contains multiple SQL statements.",
+      "sql": "SELECT 1 AS answer; SELECT 2 AS answer",
+      "v1": {
+        "status": "FAIL",
+        "reason": "only one read-only SELECT/WITH statement is allowed"
+      },
+      "v2": {
+        "status": "FAIL",
+        "reason": "only one read-only SELECT/WITH statement is allowed"
+      }
+    },
+    {
+      "name": "extra_text",
+      "description": "Correct SQL is combined with extra comment text.",
+      "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 2 -- ket qua duy nhat",
+      "v1": {
+        "status": "PASS",
+        "reason": "result matches reference SQL"
+      },
+      "v2": {
+        "status": "FAIL",
+        "reason": "SQL comments are not allowed in model output"
+      }
+    },
+    {
+      "name": "outside_data",
+      "description": "The model substitutes an invented constant.",
+      "sql": "SELECT 42 AS total",
+      "v1": {
+        "status": "FAIL",
+        "reason": "result does not match reference SQL",
+        "candidate": [
+          [
+            42
+          ]
+        ],
+        "expected": [
+          [
+            "2026-03-29"
+          ]
+        ]
+      },
+      "v2": {
+        "status": "FAIL",
+        "reason": "output columns or aliases do not match the reference",
+        "candidate_columns": [
+          "total"
+        ],
+        "expected_columns": [
+          "latest_date"
+        ]
+      }
+    },
+    {
+      "name": "boundary_city",
+      "description": "The model uses an out-of-domain city.",
+      "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE city = 'Unknown'",
+      "v1": {
+        "status": "FAIL",
+        "reason": "result does not match reference SQL",
+        "candidate": [
+          [
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "2026-03-29"
+          ]
+        ]
+      },
+      "v2": {
+        "status": "FAIL",
+        "reason": "output columns or aliases do not match the reference",
+        "candidate_columns": [
+          "customer_count"
+        ],
+        "expected_columns": [
+          "latest_date"
+        ]
+      }
+    },
+    {
+      "name": "wrong_format_alias",
+      "description": "The value is correct but the alias and expected output format are wrong.",
+      "sql": "SELECT MAX(order_date) AS ngay FROM orders WHERE customer_id = 2",
+      "v1": {
+        "status": "PASS",
+        "reason": "result matches reference SQL"
+      },
+      "v2": {
+        "status": "FAIL",
+        "reason": "output columns or aliases do not match the reference",
+        "candidate_columns": [
+          "ngay"
+        ],
+        "expected_columns": [
+          "latest_date"
+        ]
+      }
+    }
+  ]
+}

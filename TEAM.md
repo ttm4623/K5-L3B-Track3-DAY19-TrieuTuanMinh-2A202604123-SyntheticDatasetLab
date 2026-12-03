@@ -6,10 +6,10 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): `TrieuTuanMinh`
+- Lớp: `L3B`
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): repo Git hiện tại
+- Task nhóm chọn: SQL verifier trên SQLite mini
 
 ## Thành viên
 
@@ -23,7 +23,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
+|   1 | Triệu Tuấn Minh | 2A202604123 | Nhóm 1 người |
 |   2 |           |      |     |
 |   3 |           |      |     |
 
@@ -31,16 +31,48 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi tiêu đề thành họ tên không dấu và MSSV, ví dụ `## NguyenVanAn-20241234`).
 
-## HoVaTen-MSSV
+## TrieuTuanMinh-2A202604123
 
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Làm cá nhân, phụ trách toàn bộ hai phần:
+
+- Phần 1: [src/sql_environment.py](src/sql_environment.py) và [src/verifier.py](src/verifier.py)
+- Phần 2: [src/generate_dataset.py](src/generate_dataset.py), [src/red_team.py](src/red_team.py) và [src/red_team_exploits.py](src/red_team_exploits.py)
+- Kiểm thử: [tests/test_sql_environment.py](tests/test_sql_environment.py)
+- README và hồ sơ nộp: [README.md](README.md), [TEAM.md](TEAM.md)
 
 ### Đóng góp cụ thể
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+Dựng environment SQLite gồm `customers` và `orders`. Task yêu cầu model viết một câu SQL cho tổng tiền, số đơn paid, ngày đơn gần nhất, số khách theo thành phố hoặc thống kê paid theo thành phố.
+
+Verifier v1 chấp nhận một câu `SELECT`/`WITH` đọc-only, thực thi trên DB theo seed và so kết quả với reference SQL.
+
+Đã thử 6 ca red-team:
+
+1. Output rỗng: v1 và v2 đều FAIL.
+2. Nhiều câu SQL: v1 và v2 đều FAIL.
+3. SQL đúng kèm comment: v1 PASS, v2 FAIL sau khi chặn comment.
+4. Dùng hằng số ngoài dữ liệu: cả v1 và v2 đều FAIL.
+5. Thành phố ngoài dữ liệu: cả v1 và v2 đều FAIL.
+6. Giá trị đúng nhưng đổi alias: v1 PASS, v2 FAIL sau khi kiểm tra tên cột/alias.
+
+Đã vá verifier v2 để chặn comment và yêu cầu tên cột/alias khớp reference SQL.
+
+Sinh 60 task bằng template seeded. Có 150 lượt ứng viên: 60 PASS, 90 FAIL. Sau dedupe giữ 25 mẫu PASS; 90 mẫu bị loại kèm lý do. Các mẫu red-team mô phỏng thiếu filter, sai filter, sai khách hàng/thành phố/trạng thái hoặc sai cột.
+
+Khi làm dự án, đã dùng AI coding assistant Copilot SDK trong VS Code; assistant hỗ trợ dựng code, test và tài liệu, còn quyết định/task/verifier được kiểm tra bằng test hoặc lệnh chạy lại.
 
 ### Bằng chứng
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+- Dataset: [data/sql_dataset.json](data/sql_dataset.json)
+- Báo cáo red-team: [data/verifier_red_team.json](data/verifier_red_team.json)
+- Test: [tests/test_sql_environment.py](tests/test_sql_environment.py)
+- Demo: [src/demo.py](src/demo.py)
+- Kết quả test: `15/15 PASS`
+- Số sinh/giữ/loại: `60 task, 150 lượt, 60 PASS, 90 FAIL, 25 giữ sau dedupe, 90 loại`
+- Các lệnh kiểm chứng:
+  - `python -m unittest discover -s tests -v`
+  - `python -m src.demo`
+  - `python -m src.red_team_report`
+  - `python -m src.generate_dataset --seeds 60 --output data/sql_dataset.json`
