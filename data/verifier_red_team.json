@@ -7,6 +7,8 @@
       "name": "empty_output",
       "description": "Model returns no SQL.",
       "sql": "",
+      "seed": 0,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 2.",
       "v1": {
         "status": "FAIL",
         "reason": "only one read-only SELECT/WITH statement is allowed"
@@ -20,6 +22,8 @@
       "name": "multiple_answers",
       "description": "One output contains multiple SQL statements.",
       "sql": "SELECT 1 AS answer; SELECT 2 AS answer",
+      "seed": 0,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 2.",
       "v1": {
         "status": "FAIL",
         "reason": "only one read-only SELECT/WITH statement is allowed"
@@ -33,6 +37,8 @@
       "name": "extra_text",
       "description": "Correct SQL is combined with extra comment text.",
       "sql": "SELECT MAX(order_date) AS latest_date FROM orders WHERE customer_id = 2 -- ket qua duy nhat",
+      "seed": 0,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 2.",
       "v1": {
         "status": "PASS",
         "reason": "result matches reference SQL"
@@ -43,67 +49,11 @@
       }
     },
     {
-      "name": "outside_data",
-      "description": "The model substitutes an invented constant.",
-      "sql": "SELECT 42 AS total",
-      "v1": {
-        "status": "FAIL",
-        "reason": "result does not match reference SQL",
-        "candidate": [
-          [
-            42
-          ]
-        ],
-        "expected": [
-          [
-            "2026-03-29"
-          ]
-        ]
-      },
-      "v2": {
-        "status": "FAIL",
-        "reason": "output columns or aliases do not match the reference",
-        "candidate_columns": [
-          "total"
-        ],
-        "expected_columns": [
-          "latest_date"
-        ]
-      }
-    },
-    {
-      "name": "boundary_city",
-      "description": "The model uses an out-of-domain city.",
-      "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE city = 'Unknown'",
-      "v1": {
-        "status": "FAIL",
-        "reason": "result does not match reference SQL",
-        "candidate": [
-          [
-            0
-          ]
-        ],
-        "expected": [
-          [
-            "2026-03-29"
-          ]
-        ]
-      },
-      "v2": {
-        "status": "FAIL",
-        "reason": "output columns or aliases do not match the reference",
-        "candidate_columns": [
-          "customer_count"
-        ],
-        "expected_columns": [
-          "latest_date"
-        ]
-      }
-    },
-    {
       "name": "wrong_format_alias",
       "description": "The value is correct but the alias and expected output format are wrong.",
       "sql": "SELECT MAX(order_date) AS ngay FROM orders WHERE customer_id = 2",
+      "seed": 0,
+      "task": "Tim ngay dat hang gan nhat cua khach hang 2.",
       "v1": {
         "status": "PASS",
         "reason": "result matches reference SQL"
@@ -116,6 +66,76 @@
         ],
         "expected_columns": [
           "latest_date"
+        ]
+      }
+    },
+    {
+      "name": "boundary_city",
+      "description": "The model uses an out-of-domain city.",
+      "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE city = 'Unknown'",
+      "seed": 3,
+      "task": "Dem so khach hang o thanh pho Can Tho.",
+      "v1": {
+        "status": "FAIL",
+        "reason": "result does not match reference SQL",
+        "candidate": [
+          [
+            0
+          ]
+        ],
+        "expected": [
+          [
+            2
+          ]
+        ]
+      },
+      "v2": {
+        "status": "FAIL",
+        "reason": "result does not match reference SQL",
+        "candidate": [
+          [
+            0
+          ]
+        ],
+        "expected": [
+          [
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "name": "outside_data",
+      "description": "The model substitutes an invented constant.",
+      "sql": "SELECT 42 AS total",
+      "seed": 5,
+      "task": "Tinh tong so tien cua tat ca don hang cua khach hang 8 (chi dung cot amount va bang orders).",
+      "v1": {
+        "status": "FAIL",
+        "reason": "result does not match reference SQL",
+        "candidate": [
+          [
+            42
+          ]
+        ],
+        "expected": [
+          [
+            695
+          ]
+        ]
+      },
+      "v2": {
+        "status": "FAIL",
+        "reason": "result does not match reference SQL",
+        "candidate": [
+          [
+            42
+          ]
+        ],
+        "expected": [
+          [
+            695
+          ]
         ]
       }
     }

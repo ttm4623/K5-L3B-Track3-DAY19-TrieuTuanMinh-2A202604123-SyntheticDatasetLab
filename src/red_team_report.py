@@ -20,6 +20,11 @@ def run_red_team_report(seed_count: int = 60) -> dict:
         for case in get_verifier_exploit_cases(task):
             if case["name"] in unique_cases:
                 continue
+            # Some exploits only make sense on one task type (same alias,
+            # same filter); record them on the first seed of that type.
+            target = case.get("target")
+            if target and target not in task.prompt.lower():
+                continue
 
             assert env.connection is not None
             v1_result = verify_sql(
@@ -39,6 +44,8 @@ def run_red_team_report(seed_count: int = 60) -> dict:
                 "name": case["name"],
                 "description": case["description"],
                 "sql": case["sql"],
+                "seed": seed,
+                "task": task.prompt,
                 "v1": v1_result,
                 "v2": v2_result,
             }

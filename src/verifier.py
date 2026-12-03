@@ -32,7 +32,10 @@ def _is_read_only(sql: str) -> bool:
     normalized = _normalize_sql(sql)
     if not normalized:
         return False
-    if ";" in sql.rstrip():
+    body = sql.strip()
+    if body.endswith(";"):
+        body = body[:-1]
+    if ";" in body:
         return False
     if not (
         normalized.startswith("SELECT ")

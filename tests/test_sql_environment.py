@@ -45,6 +45,25 @@ class SQLEnvironmentTests(unittest.TestCase):
         self.assertEqual(result["status"], "FAIL")
         env.close()
 
+    def test_trailing_semicolon_passes(self):
+        env = SQLEnvironment()
+        task = env.reset(seed=0)
+        result = env.step(task.expected_sql + ";")
+        self.assertEqual(result["status"], "PASS")
+        env.close()
+
+    def test_targeted_exploits_run_on_matching_task(self):
+        report = run_red_team_report(60)
+        cases = {case["name"]: case for case in report["cases"]}
+        self.assertIn("tinh tong so tien", cases["outside_data"]["task"].lower())
+        self.assertIn("dem so khach hang", cases["boundary_city"]["task"].lower())
+        for name in ("outside_data", "boundary_city"):
+            self.assertEqual(cases[name]["v2"]["status"], "FAIL")
+            self.assertEqual(
+                cases[name]["v2"]["reason"],
+                "result does not match reference SQL",
+            )
+
     def test_wrong_result_fails(self):
         env = SQLEnvironment()
         task = env.reset(seed=4)

@@ -105,6 +105,11 @@ def generate_dataset(seed_count: int = 60) -> dict:
             "method": "seeded templates",
             "seed_count": seed_count,
             "runs_per_task": "1 PASS reference + available red-team cases",
+            "note": (
+                "No model is sampled: the PASS candidate is the reference SQL "
+                "and red-team candidates are hand-written mutations, so the "
+                "PASS/FAIL split is fixed by construction."
+            ),
             "verifier_version": "v2",
         },
         "counts": {
@@ -114,6 +119,7 @@ def generate_dataset(seed_count: int = 60) -> dict:
             "fail": fail_count,
             "kept_before_deduplicate": pass_count,
             "kept_after_deduplicate": len(kept),
+            "duplicates_removed": pass_count - len(kept),
             "rejected": len(rejected),
             "rerun_after_v2": {
                 "v1_pass": v1_pass_count,

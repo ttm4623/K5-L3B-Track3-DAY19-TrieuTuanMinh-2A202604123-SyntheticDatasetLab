@@ -3,6 +3,7 @@
     "method": "seeded templates",
     "seed_count": 60,
     "runs_per_task": "1 PASS reference + available red-team cases",
+    "note": "No model is sampled: the PASS candidate is the reference SQL and red-team candidates are hand-written mutations, so the PASS/FAIL split is fixed by construction.",
     "verifier_version": "v2"
   },
   "counts": {
@@ -12,6 +13,7 @@
     "fail": 90,
     "kept_before_deduplicate": 60,
     "kept_after_deduplicate": 25,
+    "duplicates_removed": 35,
     "rejected": 90,
     "rerun_after_v2": {
       "v1_pass": 60,

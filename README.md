@@ -4,13 +4,17 @@
 
 - **Task:** Viết SQL trên SQLite mini với bảng `customers` và `orders`.
 - **Environment:** `reset(seed)` tạo DB và task xác định; `step(sql)` chạy và chấm truy vấn.
-- **Verifier:** v2 chấp nhận đúng một câu `SELECT`/`WITH`, chặn SQL ghi dữ liệu/multiple statements/comment, kiểm tra tên cột/alias và so kết quả.
-- **Red-team:** 6 ca gồm output rỗng, nhiều câu SQL, text thêm, hằng số ngoài dữ liệu, thành phố biên và sai alias. v1 để lọt SQL đúng kèm comment/sai alias; v2 đã chặn hai ca đó.
-- **Dataset:** 60 task, 150 lượt ứng viên, 60 PASS, 90 FAIL. Giữ 25 mẫu duy nhất sau dedupe; 90 mẫu bị loại kèm lý do.
+- **Verifier:** v2 chấp nhận đúng một câu `SELECT`/`WITH` (cho phép một dấu `;` ở cuối), chặn SQL ghi dữ liệu/multiple statements/comment, kiểm tra tên cột/alias và so kết quả.
+- **Red-team:** 6 ca gồm output rỗng, nhiều câu SQL, text thêm, hằng số ngoài dữ liệu, thành phố biên và sai alias. v1 để lọt SQL đúng kèm comment/sai alias; v2 đã chặn hai ca đó. Ca hằng số chạy trên task tổng tiền (seed 5), ca thành phố biên chạy trên task đếm khách theo thành phố (seed 3), cùng alias với đáp án nên FAIL vì sai giá trị chứ không phải vì sai tên cột.
+- **Dataset:** 60 task, 150 lượt ứng viên, 60 PASS, 90 FAIL. Từ 60 PASS, bỏ 35 mẫu trùng (cùng prompt + cùng SQL) còn 25 mẫu; 90 mẫu FAIL bị loại kèm lý do.
 - **Code:** [src/sql_environment.py](src/sql_environment.py), [src/verifier.py](src/verifier.py), [src/generate_dataset.py](src/generate_dataset.py), [src/red_team_report.py](src/red_team_report.py).
 - **Dữ liệu:** [data/sql_dataset.json](data/sql_dataset.json) và [data/verifier_red_team.json](data/verifier_red_team.json).
-- **Kiểm thử:** `python -m unittest discover -s tests -v` → 15/15 test PASS.
-- **Giới hạn:** Dataset được sinh bằng template seeded, chưa dùng model để sinh SQL; một số task có thể thiếu độ phủ nếu dữ liệu seed không tạo ra mọi tình huống biên.
+- **Kiểm thử:** `python -m unittest discover -s tests -v` → 17/17 test PASS. Chạy lại `python -m src.generate_dataset --seeds 60` cho ra đúng file dataset đã nộp.
+- **Giới hạn:**
+  - **Chưa có model.** Ứng viên PASS của mỗi task chính là reference SQL, còn ứng viên FAIL là các biến thể viết tay (đều cộng `+ 1000` nên chắc chắn sai). Vì vậy tỉ lệ 60 PASS / 90 FAIL là do cách dựng, không đo độ khó thật; 25 mẫu được giữ đều là đáp án tham chiếu.
+  - **Ít đa dạng.** 5 template, 8 khách hàng. Dedupe theo prompt + SQL nên task JOIN theo thành phố chỉ còn 1 mẫu dù DB mỗi seed khác nhau; dataset không lưu DB đi kèm.
+  - **Verifier chặn nhầm một số câu hợp lệ:** chuỗi chứa `--`, `/*` hoặc `;` (ví dụ `WHERE name = 'a;b'`) và `REPLACE (` có dấu cách bị FAIL. So tên cột phân biệt hoa thường.
+  - Một SQL in sẵn hằng số đúng vẫn PASS; model không thấy DB nên khó xảy ra, nhưng verifier không chặn.
 - **AI coding assistant:** Đã dùng Copilot SDK trong VS Code để hỗ trợ triển khai code, test và tài liệu; kết quả được kiểm bằng test, demo và script sinh dữ liệu.
 
 **Dựng một environment nhỏ có verifier, rồi dùng nó để sinh và lọc một dataset của riêng bạn.**

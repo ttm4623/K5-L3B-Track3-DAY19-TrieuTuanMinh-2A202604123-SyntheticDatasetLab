@@ -53,13 +53,13 @@ Verifier v1 chấp nhận một câu `SELECT`/`WITH` đọc-only, thực thi tr�
 1. Output rỗng: v1 và v2 đều FAIL.
 2. Nhiều câu SQL: v1 và v2 đều FAIL.
 3. SQL đúng kèm comment: v1 PASS, v2 FAIL sau khi chặn comment.
-4. Dùng hằng số ngoài dữ liệu: cả v1 và v2 đều FAIL.
-5. Thành phố ngoài dữ liệu: cả v1 và v2 đều FAIL.
+4. Dùng hằng số ngoài dữ liệu (task tổng tiền, cùng alias `total`): cả v1 và v2 đều FAIL vì sai giá trị.
+5. Thành phố ngoài dữ liệu (task đếm khách theo thành phố): cả v1 và v2 đều FAIL vì sai giá trị.
 6. Giá trị đúng nhưng đổi alias: v1 PASS, v2 FAIL sau khi kiểm tra tên cột/alias.
 
-Đã vá verifier v2 để chặn comment và yêu cầu tên cột/alias khớp reference SQL.
+Đã vá verifier v2 để chặn comment và yêu cầu tên cột/alias khớp reference SQL. Sau khi rà lại, sửa thêm lỗi chấm nhầm: SQL đúng có dấu `;` ở cuối trước đây bị FAIL, nay PASS.
 
-Sinh 60 task bằng template seeded. Có 150 lượt ứng viên: 60 PASS, 90 FAIL. Sau dedupe giữ 25 mẫu PASS; 90 mẫu bị loại kèm lý do. Các mẫu red-team mô phỏng thiếu filter, sai filter, sai khách hàng/thành phố/trạng thái hoặc sai cột.
+Sinh 60 task bằng template seeded. Có 150 lượt ứng viên: 60 PASS, 90 FAIL. Từ 60 PASS bỏ 35 mẫu trùng, giữ 25 mẫu; 90 mẫu FAIL bị loại kèm lý do. Chưa dùng model: ứng viên PASS là reference SQL và ứng viên FAIL là biến thể viết tay, nên tỉ lệ PASS/FAIL do cách dựng chứ không đo độ khó thật. Các mẫu red-team mô phỏng thiếu filter, sai filter, sai khách hàng/thành phố/trạng thái hoặc sai cột.
 
 Khi làm dự án, đã dùng AI coding assistant Copilot SDK trong VS Code; assistant hỗ trợ dựng code, test và tài liệu, còn quyết định/task/verifier được kiểm tra bằng test hoặc lệnh chạy lại.
 
@@ -69,8 +69,8 @@ Khi làm dự án, đã dùng AI coding assistant Copilot SDK trong VS Code; ass
 - Báo cáo red-team: [data/verifier_red_team.json](data/verifier_red_team.json)
 - Test: [tests/test_sql_environment.py](tests/test_sql_environment.py)
 - Demo: [src/demo.py](src/demo.py)
-- Kết quả test: `15/15 PASS`
-- Số sinh/giữ/loại: `60 task, 150 lượt, 60 PASS, 90 FAIL, 25 giữ sau dedupe, 90 loại`
+- Kết quả test: `17/17 PASS`
+- Số sinh/giữ/loại: `60 task, 150 lượt, 60 PASS, 90 FAIL, 35 trùng, 25 giữ sau dedupe, 90 loại`
 - Các lệnh kiểm chứng:
   - `python -m unittest discover -s tests -v`
   - `python -m src.demo`
